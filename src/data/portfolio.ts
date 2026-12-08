@@ -75,7 +75,7 @@ export const portfolioCategories: PortfolioCategory[] = [
         tags: ["Organisation Websites", "SEO & Redirects", "Accessibility"],
       },
       {
-        id: 10,
+        id: 11,
         title: "Mercy Hand Kenya Trust: Non-Profit Website & Online Giving",
         description:
           "Website for a Kenyan non-profit caring for older people living with dementia and poverty, with a three-step donation flow for one-time or monthly gifts paid by M-Pesa, mission, impact, gallery and stories sections, and pre-rendered pages with NGO structured data for search and sharing.",
