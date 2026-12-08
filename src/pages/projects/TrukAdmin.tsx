@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const TrukAdmin = () => {
@@ -78,18 +77,12 @@ const TrukAdmin = () => {
               </ul>
             </div>
 
-            <div className="flex gap-4">
-              <Button asChild size="lg">
-                <a
-                  href="https://truk-admin-panel.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ExternalLink className="mr-2 h-5 w-5" />
-                  View Live Project
-                </a>
-              </Button>
-            </div>
+            <Link
+              to="/?service=Admin%20panel%20walkthrough#contact"
+              className="button button-outline"
+            >
+              Request a walkthrough of this private system
+            </Link>
           </motion.div>
         </div>
       </main>

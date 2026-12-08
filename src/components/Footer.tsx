@@ -2,6 +2,7 @@ import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
+import { COMPANY } from "@/lib/company";
 
 const Footer = () => (
   <footer id="footer" className="site-footer">
@@ -66,8 +67,12 @@ const Footer = () => (
           <Link to="/about">About us</Link>
           <Link to="/team">Our team</Link>
           <Link to="/#portfolio">Our work</Link>
+          <Link to="/projects/organisation-websites">
+            Websites for organisations
+          </Link>
           <Link to="/#approach">Our approach</Link>
           <Link to="/#contact">Get in touch</Link>
+          <Link to="/privacy">Privacy notice</Link>
           <a href="mailto:hello@mglobalbusinessconsultancy.com?subject=Careers%20at%20M%27Global">
             Careers <ArrowUpRight size={13} />
           </a>
@@ -88,6 +93,17 @@ const Footer = () => (
           </Link>
         </div>
       </div>
+      <p className="footer-company">
+        {COMPANY.tradingName} is the trading name of {COMPANY.registeredName},
+        registered in Kenya under the Registration of Business Names Act (Cap.
+        499), No. {COMPANY.registrationNumber}, since{" "}
+        {COMPANY.registrationDate}. {COMPANY.office}.{" "}
+        {COMPANY.kraPin && <>KRA PIN {COMPANY.kraPin}. </>}
+        {COMPANY.odpcRegistration && (
+          <>ODPC registration {COMPANY.odpcRegistration}. </>
+        )}
+        {COMPANY.incorporationNote} <Link to="/privacy">Privacy notice</Link>
+      </p>
       <div className="footer-bottom">
         <p>
           © {new Date().getFullYear()} M’Global Business Consultancy. All

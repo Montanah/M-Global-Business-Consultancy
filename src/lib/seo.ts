@@ -1,3 +1,5 @@
+import { COMPANY } from "./company";
+
 export const SITE_URL = "https://mglobalbusinessconsultancy.com";
 export const SITE_NAME = "M’Global Business Consultancy";
 const SOCIAL_IMAGE = `${SITE_URL}/og-mglobal.png`;
@@ -29,6 +31,17 @@ export const seoPages: Record<string, PageSeo> = {
     label: "Our team",
     type: "CollectionPage",
   },
+  "/privacy": {
+    title: "Privacy Notice | M’Global Business Consultancy",
+    description: "How M’Global Business Consultancy collects, uses, shares and protects personal data under Kenya’s Data Protection Act, 2019, and how to exercise your rights.",
+    label: "Privacy notice",
+  },
+  "/projects/organisation-websites": {
+    title: "Websites for Organisations: Live Client Case Study | M’Global",
+    description: "Three live organisational websites by M’Global, with platform, SEO, accessibility and legal pages for each, plus our approach to content migration, redirects and staff training.",
+    label: "Websites for Organisations",
+    type: "CollectionPage",
+  },
   "/projects/smartdrop": {
     title: "SmartDrop Smart Locker Platform Project | M’Global",
     description: "Explore M’Global’s work on SmartDrop: a smart locker platform supporting secure parcel collection, OTP access, SMS notifications and merchant delivery workflows.",
@@ -58,21 +71,6 @@ export const seoPages: Record<string, PageSeo> = {
     title: "Deliverance Church Nyansiongo Website Project | M’Global",
     description: "Explore M’Global’s website for Deliverance Church International Nyansiongo, bringing together church programs, audio recordings and YouTube content.",
     label: "Deliverance Church Website",
-  },
-  "/projects/healthtech": {
-    title: "HealthTech Mobile App Project | M’Global",
-    description: "Explore the HealthTech mobile app in M’Global’s portfolio, featuring telemedicine consultations, health tracking and connections between patients and doctors.",
-    label: "HealthTech Mobile App",
-  },
-  "/projects/fintech": {
-    title: "FinTech Analytics Dashboard Project | M’Global",
-    description: "Explore M’Global’s FinTech dashboard project, with financial analytics, portfolio tracking and investment insights presented in a responsive interface.",
-    label: "FinTech Dashboard",
-  },
-  "/projects/educational-platform": {
-    title: "Educational Learning Platform Project | M’Global",
-    description: "Explore M’Global’s educational platform project: a learning management system with video lessons, progress tracking and collaborative learning tools.",
-    label: "Educational Platform",
   },
   "/projects/mtaa-walk": {
     title: "Mtaa Walk: 3D Web Mural Walk Built with Three.js | M’Global",
@@ -122,11 +120,23 @@ export function getStructuredData(pathname: string) {
       "@type": "Organization",
       "@id": organizationId,
       name: SITE_NAME,
+      legalName: COMPANY.registeredName,
+      foundingDate: "2023-01-13",
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/Logo.png`,
       email: "hello@mglobalbusinessconsultancy.com",
       telephone: "+254799863070",
-      address: { "@type": "PostalAddress", addressCountry: "KE" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Office Suite 615, Suraj Plaza, Limuru Road",
+        addressLocality: "Nairobi",
+        addressCountry: "KE",
+      },
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "Kenya business name registration",
+        value: COMPANY.registrationNumber,
+      },
       sameAs: [
         "https://x.com/mglobalbconsult",
         "https://www.instagram.com/mglobalbconsult/",

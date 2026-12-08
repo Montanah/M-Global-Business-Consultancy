@@ -8,6 +8,10 @@ import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
 const About = lazy(() => import("./pages/About"));
 const Team = lazy(() => import("./pages/Team"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const OrganisationWebsites = lazy(
+  () => import("./pages/projects/OrganisationWebsites"),
+);
 const AgriFlock360 = lazy(() => import("./pages/projects/AgriFlock360"));
 const AgriFlock360Admin = lazy(
   () => import("./pages/projects/AgriFlock360Admin"),
@@ -16,11 +20,6 @@ const SmartDrop = lazy(() => import("./pages/projects/SmartDrop"));
 const TrukLogistics = lazy(() => import("./pages/projects/TrukLogistics"));
 const TrukAdmin = lazy(() => import("./pages/projects/TrukAdmin"));
 const ChurchWebsite = lazy(() => import("./pages/projects/ChurchWebsite"));
-const HealthTech = lazy(() => import("./pages/projects/HealthTech"));
-const FinTech = lazy(() => import("./pages/projects/FinTech"));
-const EducationalPlatform = lazy(
-  () => import("./pages/projects/EducationalPlatform"),
-);
 const MtaaWalk = lazy(() => import("./pages/projects/MtaaWalk"));
 const WallsThatTalk = lazy(() => import("./pages/projects/WallsThatTalk"));
 const Unmute = lazy(() => import("./pages/projects/Unmute"));
@@ -45,6 +44,11 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route
+            path="/projects/organisation-websites"
+            element={<OrganisationWebsites />}
+          />
           <Route path="/projects/smartdrop" element={<SmartDrop />} />
           <Route
             path="/projects/agriflock360-admin"
@@ -54,12 +58,6 @@ const App = () => (
           <Route path="/projects/truk-logistics" element={<TrukLogistics />} />
           <Route path="/projects/truk-admin" element={<TrukAdmin />} />
           <Route path="/projects/church-website" element={<ChurchWebsite />} />
-          <Route path="/projects/healthtech" element={<HealthTech />} />
-          <Route path="/projects/fintech" element={<FinTech />} />
-          <Route
-            path="/projects/educational-platform"
-            element={<EducationalPlatform />}
-          />
           <Route path="/projects/mtaa-walk" element={<MtaaWalk />} />
           <Route
             path="/projects/walls-that-talk"
