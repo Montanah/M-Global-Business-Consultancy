@@ -3,6 +3,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { COMPANY } from "@/lib/company";
+import { openCookieSettings } from "@/lib/consent";
 
 const Footer = () => (
   <footer id="footer" className="site-footer">
@@ -73,6 +74,13 @@ const Footer = () => (
           <Link to="/#approach">Our approach</Link>
           <Link to="/#contact">Get in touch</Link>
           <Link to="/privacy">Privacy notice</Link>
+          <button
+            type="button"
+            className="footer-link-button"
+            onClick={openCookieSettings}
+          >
+            Cookie settings
+          </button>
           <a href="mailto:hello@mglobalbusinessconsultancy.com?subject=Careers%20at%20M%27Global">
             Careers <ArrowUpRight size={13} />
           </a>
