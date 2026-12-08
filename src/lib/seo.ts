@@ -38,7 +38,7 @@ export const seoPages: Record<string, PageSeo> = {
   },
   "/projects/organisation-websites": {
     title: "Websites for Organisations: Live Client Case Study | M’Global",
-    description: "Three live organisational websites by M’Global, with platform, SEO, accessibility and legal pages for each, plus our approach to content migration, redirects and staff training.",
+    description: "Four live organisational websites by M’Global, including a non-profit, with platform, SEO, accessibility and legal pages for each, plus how we handle migration, redirects and training.",
     label: "Websites for Organisations",
     type: "CollectionPage",
   },
