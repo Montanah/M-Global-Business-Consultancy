@@ -12,6 +12,10 @@ export interface PortfolioItem {
   description: string;
   image: string;
   liveUrl?: string;
+  /** Several live sites for one case study, shown as separate links. */
+  liveLinks?: { label: string; url: string }[];
+  /** Shown instead of a live link when the system is not public. */
+  liveNote?: string;
   detailsUrl: string;
   tags: string[];
   socialLinks?: SocialLinks;
@@ -50,11 +54,29 @@ export const portfolioCategories: PortfolioCategory[] = [
         },
       },
       {
+        id: 10,
+        title: "Websites for Organisations: Three Live Client Sites",
+        description:
+          "Case study of three live organisational websites we designed, built and support: Deliverance Church International Nyansiongo, AgriFlock360 and SmartDrop. Covers the platform behind each, content structure, SEO, accessibility, published privacy and legal pages, and how we migrate content, set up redirects and train staff.",
+        image: "/previews/church.jpg",
+        liveLinks: [
+          {
+            label: "deliverancechurchinternationalnyansiongo.org",
+            url: "https://deliverancechurchinternationalnyansiongo.org/",
+          },
+          { label: "agriflock360.com", url: "https://www.agriflock360.com/" },
+          { label: "smartdrop.africa", url: "https://smartdrop.africa/" },
+        ],
+        detailsUrl: "/projects/organisation-websites",
+        tags: ["Organisation Websites", "SEO & Redirects", "Accessibility"],
+      },
+      {
         id: 9,
         title: "AgriFlock360 Admin Panel Web Application",
         description:
           "A complete administration dashboard for managing the AgriFlock360 ecosystem, including farms, deployments, firmware, support, hardware inventory, farmer products, insights, revenue, alerts, and platform settings.",
         image: "/previews/agriflock-admin.jpg",
+        liveNote: "Private admin system, walkthrough on request",
         detailsUrl: "/projects/agriflock360-admin",
         tags: ["Admin Panel", "AgriTech", "Dashboard", "Operations"],
       },
@@ -91,7 +113,7 @@ export const portfolioCategories: PortfolioCategory[] = [
         description:
           "A fully developed responsive and intuitive admin dashboard delivering real-time insights into the TRUKFLOW mobile app's key metrics and user behavior.",
         image: "/Admin Panel.jpg",
-        liveUrl: "https://truk-admin-panel.netlify.app/",
+        liveNote: "Private admin system, walkthrough on request",
         detailsUrl: "/projects/truk-admin",
         tags: ["Web Development", "Web App", "Enterprise"],
       },
@@ -101,41 +123,9 @@ export const portfolioCategories: PortfolioCategory[] = [
         description:
           "A modern, dynamic website showcasing church programs, enhanced with integrated audio recordings and a seamlessly embedded YouTube channel.",
         image: "/previews/church.jpg",
-        liveUrl: "https://www.deliverancechurchinternationalnyansiongo.org",
+        liveUrl: "https://deliverancechurchinternationalnyansiongo.org/",
         detailsUrl: "/projects/church-website",
         tags: ["Church Management", "Audio Streaming", "Ministry Tools"],
-      },
-      {
-        id: 5,
-        title: "HealthTech Mobile App",
-        description:
-          "Revolutionary healthcare app connecting patients with doctors, featuring telemedicine and health tracking.",
-        image: "/portfolio-health-africa.jpg",
-        liveUrl: "https://healthtech-demo.com",
-        detailsUrl: "/projects/healthtech",
-        tags: ["Healthcare", "Mobile App", "Telemedicine"],
-      },
-      {
-        id: 6,
-        title: "FinTech Dashboard",
-        description:
-          "Comprehensive financial dashboard with real-time analytics, portfolio tracking, and investment insights.",
-        image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
-        liveUrl: "https://fintech-demo.com",
-        detailsUrl: "/projects/fintech",
-        tags: ["FinTech", "Dashboard", "Analytics"],
-      },
-      {
-        id: 7,
-        title: "Educational Platform",
-        description:
-          "Interactive learning management system with video streaming, progress tracking, and collaborative tools.",
-        image:
-          "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop",
-        liveUrl: "https://eduplatform-demo.com",
-        detailsUrl: "/projects/educational-platform",
-        tags: ["Education", "LMS", "Video Streaming"],
       },
     ],
   },

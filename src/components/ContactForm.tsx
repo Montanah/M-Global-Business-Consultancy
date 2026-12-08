@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from "lucide-react";
 
 const WEB3FORMS_ACCESS_KEY = "1554807a-61da-4351-be55-b915bace1a04";
@@ -187,8 +187,9 @@ const ContactForm = () => {
                 />
               </div>
               <p className="form-note">
-                Fields marked * are required. We’ll use your details to respond
-                to your enquiry.
+                Fields marked * are required. We’ll use your details only to
+                respond to your enquiry. See our{" "}
+                <Link to="/privacy">privacy notice</Link>.
               </p>
               {error && (
                 <p className="form-error" role="alert">

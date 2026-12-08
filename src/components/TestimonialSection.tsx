@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
 import Reveal from "./Reveal";
 
@@ -79,7 +79,23 @@ const TestimonialSection = () => {
                 </span>
                 <div>
                   <strong>{testimonial.name}</strong>
-                  <span>{testimonial.location}</span>
+                  <span>
+                    {testimonial.organisation
+                      ? `${testimonial.organisation}, ${testimonial.location}`
+                      : testimonial.location}
+                  </span>
+                  {testimonial.url && (
+                    <a
+                      href={testimonial.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="testimonial-site"
+                    >
+                      {new URL(testimonial.url).hostname.replace(/^www\./, "")}
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
                 </div>
                 <span className="testimonial-service">
                   {testimonial.service}

@@ -1,2 +1,7 @@
+# Retired portfolio pages: send old links and search results to our work.
+/projects/healthtech            /#portfolio  301
+/projects/fintech               /#portfolio  301
+/projects/educational-platform  /#portfolio  301
+
 # Existing page files and assets take precedence. Unknown paths keep HTTP 404.
 /*  /404.html  404

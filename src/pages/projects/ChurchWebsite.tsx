@@ -91,7 +91,7 @@ const ChurchWebsite = () => {
             <div className="flex gap-4">
               <Button asChild size="lg">
                 <a
-                  href="https://www.deliverancechurchinternationalnyansiongo.org"
+                  href="https://deliverancechurchinternationalnyansiongo.org/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

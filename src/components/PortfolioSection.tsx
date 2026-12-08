@@ -117,6 +117,21 @@ const ProjectCard = ({
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         )}
+        {item.liveLinks?.map((link) => (
+          <a
+            key={link.url}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            {link.label} <ArrowUpRight size={15} />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+        {!item.liveUrl && item.liveNote && (
+          <span className="project-live-note">{item.liveNote}</span>
+        )}
         {item.socialLinks && (
           <div className="project-socials">
             {Object.entries(item.socialLinks).map(([network, url]) => {
