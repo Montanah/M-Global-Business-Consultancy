@@ -18,6 +18,7 @@ const AgriFlock360Admin = lazy(
   () => import("./pages/projects/AgriFlock360Admin"),
 );
 const SmartDrop = lazy(() => import("./pages/projects/SmartDrop"));
+const MercyHand = lazy(() => import("./pages/projects/MercyHand"));
 const TrukLogistics = lazy(() => import("./pages/projects/TrukLogistics"));
 const TrukAdmin = lazy(() => import("./pages/projects/TrukAdmin"));
 const ChurchWebsite = lazy(() => import("./pages/projects/ChurchWebsite"));
@@ -51,6 +52,7 @@ const App = () => (
             element={<OrganisationWebsites />}
           />
           <Route path="/projects/smartdrop" element={<SmartDrop />} />
+          <Route path="/projects/mercy-hand" element={<MercyHand />} />
           <Route
             path="/projects/agriflock360-admin"
             element={<AgriFlock360Admin />}

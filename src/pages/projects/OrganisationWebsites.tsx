@@ -25,6 +25,7 @@ const sites: Site[] = [
     sector: "Non-profit: dementia and elderly care, Kenya",
     url: "https://mercyhandkenyatrust.org/",
     host: "mercyhandkenyatrust.org",
+    caseStudy: "/projects/mercy-hand",
     scope:
       "Website design and build, including an online giving flow for one-time and monthly donations.",
     platform:
