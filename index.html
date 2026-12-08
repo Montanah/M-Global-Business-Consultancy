@@ -14,19 +14,35 @@
       type="font/woff2"
       crossorigin
     />
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-LKDYKRSP8T"
-    ></script>
+    <!-- Google Analytics loads only after the visitor accepts analytics
+         cookies (see src/components/CookieConsent.tsx and /privacy). -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
-
-      gtag("config", "G-LKDYKRSP8T");
+      window.gtag = gtag;
+      window.loadAnalytics = function () {
+        if (window.analyticsLoaded) return;
+        window.analyticsLoaded = true;
+        gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        gtag("js", new Date());
+        gtag("config", "G-LKDYKRSP8T");
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-LKDYKRSP8T";
+        document.head.appendChild(script);
+      };
+      try {
+        if (localStorage.getItem("mg-cookie-consent") === "granted") {
+          window.loadAnalytics();
+        }
+      } catch (error) {}
     </script>
   </head>
 

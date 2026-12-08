@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import { Routes, Route } from "react-router-dom";
 import Seo from "./components/Seo";
 import ScrollToTop from "./components/ScrollToTop";
+import CookieConsent from "./components/CookieConsent";
 import Index from "./pages/Index";
 const About = lazy(() => import("./pages/About"));
 const Team = lazy(() => import("./pages/Team"));
@@ -68,6 +69,7 @@ const App = () => (
         </Routes>
       </Suspense>
       <Footer />
+      <CookieConsent />
     </MotionConfig>
 );
 

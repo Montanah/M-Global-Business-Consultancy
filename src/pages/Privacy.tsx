@@ -81,7 +81,7 @@ const Privacy = () => (
             <strong>Usage and device information:</strong> pages viewed, time
             on page, referring site, approximate location (country or city),
             browser, device type and operating system, collected through Google
-            Analytics (see section 10).
+            Analytics only if you accept analytics cookies (see section 10).
           </li>
           <li>
             <strong>Server logs:</strong> our hosting provider records
@@ -117,7 +117,7 @@ const Privacy = () => (
             </tr>
             <tr>
               <td>Understanding how the website is used so we can improve it</td>
-              <td>Our legitimate interests</td>
+              <td>Your consent, given through our cookie banner</td>
             </tr>
             <tr>
               <td>Keeping the website, our systems and client systems secure</td>
@@ -246,13 +246,20 @@ const Privacy = () => (
 
         <h2>10. Cookies and analytics</h2>
         <p>
-          This website uses Google Analytics 4, which sets cookies (named{" "}
-          <code>_ga</code> and <code>_ga_*</code>) to tell visits apart and
-          measure how the site is used. These cookies last up to two years. We
-          use the reports only in aggregate, to understand which pages are
-          useful, and we do not use them to identify you. We do not use
-          advertising cookies. You can block or delete cookies in your browser
-          settings, or install Google’s{" "}
+          When you first visit, we ask whether you accept analytics cookies.
+          Google Analytics 4 is not loaded, and no analytics cookies are set,
+          unless you choose “Accept analytics”. If you accept, it sets cookies
+          (named <code>_ga</code> and <code>_ga_*</code>) to tell visits apart
+          and measure how the site is used; these last up to two years. We use
+          the reports only in aggregate, to understand which pages are useful,
+          and we do not use them to identify you. We do not use advertising
+          cookies.
+        </p>
+        <p>
+          We remember your choice on your device. You can change it at any time
+          through “Cookie settings” in the website footer; if you withdraw
+          consent, we stop analytics and delete its cookies. You can also block
+          or delete cookies in your browser settings, or install Google’s{" "}
           <a
             href="https://tools.google.com/dlpage/gaoptout"
             target="_blank"

@@ -55,11 +55,15 @@ export const portfolioCategories: PortfolioCategory[] = [
       },
       {
         id: 10,
-        title: "Websites for Organisations: Three Live Client Sites",
+        title: "Websites for Organisations: Four Live Client Sites",
         description:
-          "Case study of three live organisational websites we designed, built and support: Deliverance Church International Nyansiongo, AgriFlock360 and SmartDrop. Covers the platform behind each, content structure, SEO, accessibility, published privacy and legal pages, and how we migrate content, set up redirects and train staff.",
+          "Case study of four live organisational websites we designed, built and support: Mercy Hand Kenya Trust (a non-profit with online giving), Deliverance Church International Nyansiongo, AgriFlock360 and SmartDrop. Covers the platform behind each, content structure, SEO, accessibility, published privacy and legal pages, and how we migrate content, set up redirects and train staff.",
         image: "/previews/church.jpg",
         liveLinks: [
+          {
+            label: "mercyhandkenyatrust.org",
+            url: "https://mercyhandkenyatrust.org/",
+          },
           {
             label: "deliverancechurchinternationalnyansiongo.org",
             url: "https://deliverancechurchinternationalnyansiongo.org/",

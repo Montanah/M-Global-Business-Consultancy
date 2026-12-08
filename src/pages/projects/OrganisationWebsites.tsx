@@ -4,7 +4,37 @@ import { Link } from "react-router-dom";
 // Facts per site were checked against the live websites (December 2026).
 // Keep them verifiable: an evaluator should be able to open each link and see
 // what is described here.
-const sites = [
+interface Site {
+  organisation: string;
+  sector: string;
+  url: string;
+  host: string;
+  caseStudy?: string;
+  referee?: string;
+  scope: string;
+  platform: string;
+  content: string;
+  seo: string;
+  accessibility: string;
+  legal?: string;
+}
+
+const sites: Site[] = [
+  {
+    organisation: "Mercy Hand Kenya Trust",
+    sector: "Non-profit: dementia and elderly care, Kenya",
+    url: "https://mercyhandkenyatrust.org/",
+    host: "mercyhandkenyatrust.org",
+    scope:
+      "Website design and build, including an online giving flow for one-time and monthly donations.",
+    platform:
+      "React website served through Cloudflare, pre-rendered so content arrives as full HTML for search engines and supporters on slow connections.",
+    content:
+      "About us, Our mission, Your impact, Gallery, Stories and Contact sections; a three-step donation flow (amount, details, payment) with suggested gifts from Ksh 200 to Ksh 15,000 or any amount, paid by M-Pesa.",
+    seo: "Schema.org structured data identifying the Trust as an NGO, keyword-focused title and description, Open Graph tags and a dedicated social preview image.",
+    accessibility:
+      "Skip-to-content link, a single main heading and page language declared.",
+  },
   {
     organisation: "Deliverance Church International Nyansiongo",
     sector: "Faith-based organisation, Kenya",
@@ -112,7 +142,7 @@ const OrganisationWebsites = () => (
 
       <div className="prose prose-lg max-w-none mb-12">
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Three live websites we designed, built and continue to support for
+          Four live websites we designed, built and continue to support for
           organisations in Kenya and beyond. Each one can be opened and checked
           today, and each client can be contacted as a reference on request.
           Below the sites, we set out how we run website projects for
@@ -165,14 +195,18 @@ const OrganisationWebsites = () => (
                   <dd>{site.legal}</dd>
                 </div>
               )}
-              <div>
-                <dt>Reference</dt>
-                <dd>{site.referee}, contact details on request</dd>
-              </div>
+              {site.referee && (
+                <div>
+                  <dt>Reference</dt>
+                  <dd>{site.referee}, contact details on request</dd>
+                </div>
+              )}
             </dl>
-            <Link to={site.caseStudy} className="text-link">
-              Read the project case study <ArrowUpRight size={15} />
-            </Link>
+            {site.caseStudy && (
+              <Link to={site.caseStudy} className="text-link">
+                Read the project case study <ArrowUpRight size={15} />
+              </Link>
+            )}
           </article>
         ))}
       </div>
