@@ -47,6 +47,11 @@ export const seoPages: Record<string, PageSeo> = {
     description: "Explore M’Global’s work on SmartDrop: a smart locker platform supporting secure parcel collection, OTP access, SMS notifications and merchant delivery workflows.",
     label: "SmartDrop Smart Locker Platform",
   },
+  "/projects/mercy-hand": {
+    title: "Mercy Hand Kenya Trust Non-Profit Website | M’Global",
+    description: "See M’Global’s website for Mercy Hand Kenya Trust, a dementia and elderly care non-profit, with one-time and monthly M-Pesa donations and NGO-ready SEO.",
+    label: "Mercy Hand Kenya Trust Website",
+  },
   "/projects/agriflock360-admin": {
     title: "AgriFlock360 Admin Dashboard Project | M’Global",
     description: "Explore the AgriFlock360 admin dashboard for farm operations, IoT devices, deployments, firmware, support, inventory, revenue and platform management.",
