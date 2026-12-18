@@ -137,6 +137,26 @@ export function getStructuredData(pathname: string) {
           "https://github.com/Montanah",
         ],
       },
+      member: [
+        {
+          "@type": "Person",
+          name: "Mumbua Mutuku",
+          jobTitle: "Senior Software Engineer, Backend and DevOps",
+          sameAs: [
+            "https://www.linkedin.com/in/mumbuamutuku/",
+            "https://github.com/mumbuamutuku",
+          ],
+        },
+        {
+          "@type": "Person",
+          name: "Hemstone Alumasa",
+          jobTitle: "Full-stack and Mobile App Engineer",
+          sameAs: [
+            "https://www.linkedin.com/in/hemstone-alumasa-software-engineer/",
+            "https://github.com/stone-hem",
+          ],
+        },
+      ],
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/Logo.png`,
       email: "hello@mglobalbusinessconsultancy.com",
