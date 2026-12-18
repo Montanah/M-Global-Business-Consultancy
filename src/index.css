@@ -1668,6 +1668,24 @@
   background: #fff;
   border: 1px solid var(--line);
 }
+.team-associate-experience {
+  margin-top: 22px;
+}
+.team-associate-experience h4 {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.team-associate-experience ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+.section-light .team-associate-experience h4 {
+  color: #172642;
+}
+.team-associate .team-profiles {
+  margin-bottom: 14px;
+}
 .team-associate-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1706,6 +1724,9 @@
   .team-associate-photo {
     width: 96px;
     height: 96px;
+  }
+  .team-associate-experience ul {
+    grid-template-columns: 1fr;
   }
 }
 .project-page {
