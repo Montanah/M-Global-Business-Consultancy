@@ -15,6 +15,7 @@ import PortfolioSection from "@/components/PortfolioSection";
 import TestimonialSection from "@/components/TestimonialSection";
 import ContactForm from "@/components/ContactForm";
 import OrbitalVisual from "@/components/OrbitalVisual";
+import ClientMarquee from "@/components/ClientMarquee";
 import Reveal from "@/components/Reveal";
 
 const services = [
@@ -155,25 +156,7 @@ const Index = () => (
           <br />
           <span>Great possibilities.</span>
         </p>
-        <div className="client-wordmarks">
-          <Link to="/projects/smartdrop" className="client-smartdrop">
-            <span aria-hidden="true">▦</span> SmartDrop
-            <span className="client-period">.</span>
-          </Link>
-          <Link to="/projects/agriflock360" className="client-agriflock">
-            AgriFlock<span>360</span>
-          </Link>
-          <Link to="/projects/truk-logistics" className="client-truk">
-            TRUK<span>FLOW</span>
-            <ArrowUpRight size={20} />
-          </Link>
-          <Link to="/projects/church-website" className="client-dcin">
-            <span aria-hidden="true">✦</span>
-            <span>
-              DELIVERANCE CHURCH<small>INTERNATIONAL NYANSIONGO</small>
-            </span>
-          </Link>
-        </div>
+        <ClientMarquee />
       </div>
     </section>
 

@@ -631,6 +631,105 @@
   letter-spacing: 1.3px;
   margin-top: 4px;
 }
+.client-mercy {
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.client-mercy small {
+  display: block;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 2.6px;
+  margin-top: 4px;
+}
+
+/* Client strip: two identical copies scroll left forever; -50% lands the
+   second copy exactly where the first began. */
+.client-marquee {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.client-marquee-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 7%,
+    black 93%,
+    transparent
+  );
+}
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 38s linear infinite;
+}
+.client-marquee .client-wordmarks {
+  display: flex;
+  flex: none;
+  justify-content: flex-start;
+  gap: 72px;
+  padding-right: 72px;
+}
+.client-marquee-viewport:hover .client-marquee-track,
+.client-marquee-viewport:focus-within .client-marquee-track,
+.client-marquee.is-paused .client-marquee-track {
+  animation-play-state: paused;
+}
+.client-marquee-toggle {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff24;
+  color: #9ea3b9;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.client-marquee-toggle:hover,
+.client-marquee-toggle:focus-visible {
+  color: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+@keyframes client-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .client-marquee-viewport {
+    mask-image: none;
+  }
+  .client-marquee .client-wordmarks {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    row-gap: 24px;
+    gap: 24px 40px;
+    padding-right: 0;
+  }
+  .client-marquee .client-wordmarks[aria-hidden] {
+    display: none;
+  }
+  .client-marquee-toggle {
+    display: none;
+  }
+}
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -2327,6 +2426,10 @@
   .client-dcin small {
     font-size: 5px;
   }
+  .client-marquee .client-wordmarks {
+    gap: 52px;
+    padding-right: 52px;
+  }
   .service-item {
     padding: 26px 23px;
   }
@@ -2673,6 +2776,10 @@
   }
   .client-dcin small {
     font-size: 5px;
+  }
+  .client-marquee .client-wordmarks {
+    gap: 44px;
+    padding-right: 44px;
   }
   .section-pad {
     padding-block: 65px;

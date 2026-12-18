@@ -14,7 +14,7 @@ import { useEffect } from "react";
 
 // Elements revealed without needing <Reveal> in their page's markup.
 const AUTO_REVEAL: Array<[selector: string, variant: string]> = [
-  [".client-wordmarks > a", "up"],
+  [".client-marquee", "fade"],
   [".project-card", "up"],
   [".portfolio-more", "fade"],
   [".design-work > *", "up"],
