@@ -125,6 +125,7 @@ const team: Member[] = [
     image: "/Mumbua Photo.jpeg",
     profiles: [
       { network: "LinkedIn", url: "https://www.linkedin.com/in/mumbuamutuku/" },
+      { network: "GitHub", url: "https://github.com/mumbuamutuku" },
     ],
     headline:
       "Backend developer and AI/ML engineer with 5+ years in production systems and 10+ in IT support",
@@ -184,6 +185,7 @@ const hemstone: {
       network: "LinkedIn",
       url: "https://www.linkedin.com/in/hemstone-alumasa-software-engineer/",
     },
+    { network: "GitHub", url: "https://github.com/stone-hem" },
   ],
   experience: [
     {
