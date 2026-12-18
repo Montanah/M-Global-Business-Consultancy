@@ -1567,6 +1567,33 @@
 .about-team-link {
   margin-top: 44px;
 }
+.team-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.team-profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.team-profiles a:hover,
+.team-profiles a:focus-visible {
+  color: var(--brand-accent);
+  border-color: rgb(var(--brand-accent-rgb) / 0.45);
+  background: rgb(var(--brand-accent-rgb) / 0.05);
+}
 .team-meta {
   color: var(--quiet);
   font-size: 12px;
@@ -1641,6 +1668,24 @@
   background: #fff;
   border: 1px solid var(--line);
 }
+.team-associate-experience {
+  margin-top: 22px;
+}
+.team-associate-experience h4 {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.team-associate-experience ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+.section-light .team-associate-experience h4 {
+  color: #172642;
+}
+.team-associate .team-profiles {
+  margin-bottom: 14px;
+}
 .team-associate-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1679,6 +1724,9 @@
   .team-associate-photo {
     width: 96px;
     height: 96px;
+  }
+  .team-associate-experience ul {
+    grid-template-columns: 1fr;
   }
 }
 .project-page {

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Reveal from "@/components/Reveal";
 
 // Source: Team CVs and Company Profile (November 2026), the founder's CV and
@@ -18,7 +19,38 @@ type Member = {
   education: Credential[];
   expertise: string[];
   languages: string;
+  profiles?: Profile[];
 };
+
+type Profile = { network: "LinkedIn" | "GitHub"; url: string };
+
+const profileIcons = { LinkedIn: FaLinkedin, GitHub: FaGithub };
+
+const ProfileLinks = ({
+  name,
+  profiles,
+}: {
+  name: string;
+  profiles: Profile[];
+}) => (
+  <ul className="team-profiles">
+    {profiles.map(({ network, url }) => {
+      const Icon = profileIcons[network];
+      return (
+        <li key={network}>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <Icon size={15} aria-hidden="true" />
+            {network}
+            <span className="sr-only">
+              {" "}
+              profile of {name} (opens in a new tab)
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+);
 
 const team: Member[] = [
   {
@@ -26,6 +58,10 @@ const team: Member[] = [
     role: "Founder & Technology Delivery Lead",
     image: "/Official Photo.jpg",
     email: "mititi.isaac@mglobalbusinessconsultancy.com",
+    profiles: [
+      { network: "LinkedIn", url: "https://www.linkedin.com/in/io-mititi/" },
+      { network: "GitHub", url: "https://github.com/Montanah" },
+    ],
     headline:
       "Software engineer, systems lead and designer of immersive web experiences",
     description: [
@@ -55,7 +91,10 @@ const team: Member[] = [
       },
     ],
     education: [
-      { title: "Certificate in Software Engineering", detail: "ALX, 2022–2023" },
+      {
+        title: "Certificate in Software Engineering",
+        detail: "ALX, 2022–2023",
+      },
       {
         title: "Bachelor’s degree, Meteorology",
         detail: "South Eastern Kenya University, 2012–2014",
@@ -84,6 +123,10 @@ const team: Member[] = [
     name: "Mumbua Mutuku",
     role: "Senior Software Engineer, Backend & DevOps",
     image: "/Mumbua Photo.jpeg",
+    profiles: [
+      { network: "LinkedIn", url: "https://www.linkedin.com/in/mumbuamutuku/" },
+      { network: "GitHub", url: "https://github.com/mumbuamutuku" },
+    ],
     headline:
       "Backend developer and AI/ML engineer with 5+ years in production systems and 10+ in IT support",
     description: [
@@ -131,6 +174,49 @@ const team: Member[] = [
     languages: "English, Kiswahili",
   },
 ];
+
+const hemstone: {
+  profiles: Profile[];
+  experience: Credential[];
+  skills: string[];
+} = {
+  profiles: [
+    {
+      network: "LinkedIn",
+      url: "https://www.linkedin.com/in/hemstone-alumasa-software-engineer/",
+    },
+    { network: "GitHub", url: "https://github.com/stone-hem" },
+  ],
+  experience: [
+    {
+      title: "Software Engineer, Technaks",
+      detail: "Self-employed, Nairobi, since August 2026",
+    },
+    {
+      title: "Full Stack Engineer, Xtranet Communications",
+      detail: "Laravel and Flutter, full-time since February 2024",
+    },
+    {
+      title: "Freelance Software Engineer, Upwork",
+      detail: "MERN stack and Laravel, 2023–2024",
+    },
+    {
+      title: "Programming Tutor, Enlighten Computer College",
+      detail: "SQL and Python, 2023–2024",
+    },
+    {
+      title: "Full-stack Developer, Oaknet Business",
+      detail: "Seasonal, 2022",
+    },
+  ],
+  skills: [
+    "Flutter (Android & iOS)",
+    "Laravel (PHP)",
+    "React and the MERN stack",
+    "SQL and Python",
+    "Full-stack development and software infrastructure",
+  ],
+};
 
 const CredentialList = ({ items }: { items: Credential[] }) => (
   <ul className="team-detail-list">
@@ -202,6 +288,12 @@ const Team = () => (
                   {member.email && (
                     <a href={`mailto:${member.email}`}>{member.email}</a>
                   )}
+                  {member.profiles && (
+                    <ProfileLinks
+                      name={member.name}
+                      profiles={member.profiles}
+                    />
+                  )}
                   <p className="team-meta">
                     Nairobi, Kenya · {member.languages}
                   </p>
@@ -247,22 +339,26 @@ const Team = () => (
                   Full-stack & Mobile App Engineer
                 </p>
                 <h3>Hemstone Alumasa</h3>
+                <ProfileLinks
+                  name="Hemstone Alumasa"
+                  profiles={hemstone.profiles}
+                />
                 <p>
                   Builds cross-platform mobile apps for Android and iOS with
                   Flutter, along with front ends, landing pages and themes on
-                  M’Global projects. He also works in Laravel (PHP), the MERN
-                  stack, SQL and Python. A full-stack engineer at Xtranet
-                  Communications since 2024, with a Computer Science degree
+                  M’Global projects. He works across Laravel (PHP), the MERN
+                  stack, SQL and Python, runs his own software practice,
+                  Technaks, and has been a full-stack engineer at Xtranet
+                  Communications since 2024. He holds a Computer Science degree
                   from Machakos University and a Master’s in Artificial
                   Intelligence from JKUAT.
                 </p>
+                <div className="team-associate-experience">
+                  <h4>Experience</h4>
+                  <CredentialList items={hemstone.experience} />
+                </div>
                 <ul className="team-associate-tags">
-                  {[
-                    "Flutter (Android & iOS)",
-                    "Laravel (PHP)",
-                    "React and the MERN stack",
-                    "SQL and Python",
-                  ].map((skill) => (
+                  {hemstone.skills.map((skill) => (
                     <li key={skill}>{skill}</li>
                   ))}
                 </ul>
