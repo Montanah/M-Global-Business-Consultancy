@@ -1,27 +1,29 @@
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
+// Marks content for the scroll reveal in MotionLayer. The markup renders
+// fully visible, so prerendered pages read the same with JavaScript off.
 const Reveal = ({
   children,
   className = "",
   delay = 0,
+  variant = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
-}) => {
-  const reducedMotion = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: reducedMotion ? 0 : 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-};
+  variant?: "up" | "fade" | "zoom" | "left" | "right";
+}) => (
+  <div
+    className={className || undefined}
+    data-reveal={variant}
+    style={
+      delay
+        ? ({ "--reveal-delay": `${Math.round(delay * 1000)}ms` } as CSSProperties)
+        : undefined
+    }
+  >
+    {children}
+  </div>
+);
 
 export default Reveal;
