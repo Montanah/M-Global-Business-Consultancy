@@ -22,14 +22,28 @@ const SiteHeader = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [visibleSection, setVisibleSection] = useState("");
   const progressRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const location = useLocation();
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
   useEffect(() => {
     let frame = 0;
+    let lastY = window.scrollY;
     const update = () => {
       frame = 0;
+      // Tuck the header away while reading down; bring it back on the way up.
+      const header = headerRef.current;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (header) {
+        header.classList.toggle("is-scrolled", y > 8);
+        if (y < 160 || header.contains(document.activeElement))
+          header.classList.remove("is-hidden");
+        else if (delta > 8) header.classList.add("is-hidden");
+        else if (delta < -8) header.classList.remove("is-hidden");
+      }
+      if (Math.abs(delta) > 8) lastY = y;
       const range = document.documentElement.scrollHeight - window.innerHeight;
       const progress =
         range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
@@ -72,7 +86,11 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="site-header">
+    <header
+      ref={headerRef}
+      className="site-header"
+      onFocus={() => headerRef.current?.classList.remove("is-hidden")}
+    >
       <div ref={progressRef} className="reading-progress" aria-hidden="true" />
       <div className="site-container header-inner">
         <Logo />
