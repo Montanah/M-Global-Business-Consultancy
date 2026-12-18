@@ -159,6 +159,7 @@ export function getStructuredData(pathname: string) {
       ],
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/Logo.png`,
+      image: SOCIAL_IMAGE,
       email: "hello@mglobalbusinessconsultancy.com",
       telephone: "+254799863070",
       address: {
