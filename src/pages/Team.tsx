@@ -2,51 +2,152 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/Reveal";
 
-const team = [
+// Source: Team CVs and Company Profile (November 2026), the founder's CV and
+// Mumbua Mutuku's LinkedIn profile. Keep in step with those documents.
+
+type Credential = { title: string; detail: string; to?: string };
+
+type Member = {
+  name: string;
+  role: string;
+  image: string;
+  email?: string;
+  headline: string;
+  description: string[];
+  experience: Credential[];
+  education: Credential[];
+  expertise: string[];
+  languages: string;
+};
+
+const team: Member[] = [
   {
     name: "Mititi Isaac",
-    role: "Director & Founder",
+    role: "Founder & Technology Delivery Lead",
     image: "/Official Photo.jpg",
     email: "mititi.isaac@mglobalbusinessconsultancy.com",
     headline:
-      "Full-stack Software Engineer and UX designer with 5+ years of experience",
-    description:
-      "With over a decade of experience in business consultancy and digital transformation, Mititi Isaac brings a wealth of knowledge in strategic planning, operations management, and technology integration. His vision for M'Global stems from a passion for helping businesses unlock their full potential through innovative solutions.",
+      "Software engineer, systems lead and designer of immersive web experiences",
+    description: [
+      "Isaac founded M’Global in January 2023 and is your single point of contact on every engagement, responsible for planning, quality and reporting. He builds and supports web and mobile applications, backend APIs, admin platforms and the production infrastructure behind them.",
+      "Alongside full-stack work in React, NestJS and Flutter, he runs Linux, Docker, Nginx, PostgreSQL and Redis services, with server snapshots, encrypted off-site backups and tested restores. He also designs browser-based 3D experiences with Three.js and leads M’Global’s UI/UX, graphic design and content work.",
+    ],
+    experience: [
+      {
+        title: "Engineering Lead, AgriFlock 360",
+        detail: "Flutter app, React admin, NestJS backend and IoT monitoring",
+        to: "/projects/agriflock360",
+      },
+      {
+        title: "Systems & Infrastructure, TRUKFLOW and SmartDrop",
+        detail: "APIs, Nginx, Keycloak, Redis, Mosquitto and PostgreSQL",
+        to: "/projects/smartdrop",
+      },
+      {
+        title: "Web Developer & Designer, Deliverance Church International",
+        detail: "Website, print and social media since 2020",
+        to: "/projects/church-website",
+      },
+      {
+        title: "3D & immersive web, Mtaa Walk",
+        detail: "Custom Three.js street walk with an audio guide, 2026",
+        to: "/projects/mtaa-walk",
+      },
+    ],
     education: [
-      "Software Engineering",
-      "Business Administration",
-      "Entrepreneurship",
-      "Leadership",
+      { title: "Certificate in Software Engineering", detail: "ALX, 2022–2023" },
+      {
+        title: "Bachelor’s degree, Meteorology",
+        detail: "South Eastern Kenya University, 2012–2014",
+      },
+      {
+        title: "Certificate in Entrepreneurship",
+        detail: "Lapid Leaders Africa, 2017",
+      },
+      {
+        title: "Certificate in Corporate Sales",
+        detail: "Yusudi Africa, 2016–2017",
+      },
     ],
     expertise: [
-      "Business Strategy",
-      "Digital Transformation",
-      "Operations Management",
-      "Branding Strategist",
+      "Technology delivery and project management",
+      "React, NestJS, Node.js and Flutter",
+      "Linux, Docker, Nginx, DNS and TLS",
+      "PostgreSQL, Redis, backups and recovery",
+      "M-Pesa Daraja, Stripe, Paystack and MQTT",
+      "Three.js / WebGL and virtual exhibitions",
+      "UI/UX and graphic design",
     ],
+    languages: "English, Kiswahili",
   },
   {
     name: "Mumbua Mutuku",
-    role: "Senior Software Engineer",
+    role: "Senior Software Engineer, Backend & DevOps",
     image: "/Mumbua Photo.jpeg",
     headline:
-      "Backend Software and DevOps Engineer with 5+ years of experience",
-    description:
-      "A passionate and experienced backend developer, IT consultant, and virtual assistant. With a deep love for all things technology, I have dedicated myself to helping businesses thrive by leveraging my expertise in these three distinct yet interrelated fields.",
+      "Backend developer and AI/ML engineer with 5+ years in production systems and 10+ in IT support",
+    description: [
+      "Mumbua builds and maintains backend systems in Node.js, NestJS, TypeScript and Python (FastAPI) for remote, distributed teams. She came to development from more than ten years of IT support and web administration, so she designs for reliability first: API performance, healthy PostgreSQL, MongoDB and Redis databases, and the infrastructure that keeps services running.",
+      "On M’Global engagements she leads access handover, technical audits, staging and live updates, hosting, backups and restore tests, monitoring, security and handover documentation. She has built automated PostgreSQL backup and disaster-recovery pipelines to AWS S3 with tested restores and written runbooks, and is completing an MSc in Artificial Intelligence focused on detecting AI-generated content.",
+    ],
+    experience: [
+      {
+        title: "IT Support Specialist, Columbia Global Centers",
+        detail: "Nairobi, since 2019; led the Sophos Security Suite rollout",
+      },
+      {
+        title: "Back End Developer, NEA Group of Global Giants",
+        detail: "Remote, globally distributed team, 2023–2025",
+      },
+      {
+        title: "Web Administrator, Kenya Data Hosting",
+        detail: "Part-time, 2012–2021",
+      },
+    ],
     education: [
-      "Software Engineering",
-      "Computer Science & Technology",
-      "Artificial Intelligence",
-      "Virtual Assistance",
+      {
+        title: "MSc Artificial Intelligence",
+        detail: "JKUAT, 2024–present",
+      },
+      {
+        title: "BSc Computational Science",
+        detail: "Maseno University, 2010–2014",
+      },
+      {
+        title: "Certificate in Software Engineering",
+        detail: "ALX Africa, 2022–2023",
+      },
+      { title: "AI Career Essentials", detail: "ALX Africa, 2024" },
     ],
     expertise: [
-      "Backend Development",
-      "Database Management",
-      "IT Consulting",
-      "Virtual Assistance",
+      "Python, FastAPI, Node.js, NestJS and TypeScript",
+      "API design and performance",
+      "PostgreSQL, MongoDB and Redis",
+      "AWS, CI/CD, backups and disaster recovery",
+      "Hosting, DNS, WordPress and web administration",
+      "IT support and security",
+      "Machine learning and AI",
     ],
+    languages: "English, Kiswahili",
   },
 ];
+
+const CredentialList = ({ items }: { items: Credential[] }) => (
+  <ul className="team-detail-list">
+    {items.map((item) => (
+      <li key={item.title}>
+        {item.to ? (
+          <Link to={item.to}>
+            {item.title} <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        ) : (
+          <strong>{item.title}</strong>
+        )}
+        <span>{item.detail}</span>
+      </li>
+    ))}
+  </ul>
+);
 
 const Team = () => (
   <main id="main-content">
@@ -61,9 +162,9 @@ const Team = () => (
           with <span className="brand-accent-text">great people.</span>
         </h1>
         <p className="inner-intro">
-          Meet the dedicated professionals who drive innovation and excellence
-          at M’Global Business Consultancy. Different perspectives. A shared
-          commitment to your success.
+          A small, senior team based in Nairobi. The people who plan your
+          project are the people who build and support it, so you get one
+          accountable contact and fast answers.
         </p>
       </div>
     </section>
@@ -101,30 +202,73 @@ const Team = () => (
                   {member.email && (
                     <a href={`mailto:${member.email}`}>{member.email}</a>
                   )}
+                  <p className="team-meta">
+                    Nairobi, Kenya · {member.languages}
+                  </p>
                   <h3>{member.headline}</h3>
-                  <p>{member.description}</p>
+                  {member.description.map((paragraph) => (
+                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                  ))}
                   <div className="team-credentials">
                     <div>
-                      <h4>Education</h4>
-                      <ul>
-                        {member.education.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
+                      <h4>Experience</h4>
+                      <CredentialList items={member.experience} />
                     </div>
                     <div>
-                      <h4>Expertise</h4>
-                      <ul>
-                        {member.expertise.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
+                      <h4>Education</h4>
+                      <CredentialList items={member.education} />
                     </div>
+                  </div>
+                  <div className="team-expertise">
+                    <h4>Expertise</h4>
+                    <ul>
+                      {member.expertise.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </article>
             </Reveal>
           ))}
+          <Reveal>
+            <article className="team-associate">
+              <img
+                className="team-associate-photo"
+                src="/hemstone-alumasa.png"
+                alt="Hemstone Alumasa"
+                width="339"
+                height="339"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p className="eyebrow brand-accent-text">
+                  Full-stack & Mobile App Engineer
+                </p>
+                <h3>Hemstone Alumasa</h3>
+                <p>
+                  Builds cross-platform mobile apps for Android and iOS with
+                  Flutter, along with front ends, landing pages and themes on
+                  M’Global projects. He also works in Laravel (PHP), the MERN
+                  stack, SQL and Python. A full-stack engineer at Xtranet
+                  Communications since 2024, with a Computer Science degree
+                  from Machakos University and a Master’s in Artificial
+                  Intelligence from JKUAT.
+                </p>
+                <ul className="team-associate-tags">
+                  {[
+                    "Flutter (Android & iOS)",
+                    "Laravel (PHP)",
+                    "React and the MERN stack",
+                    "SQL and Python",
+                  ].map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -148,7 +292,7 @@ const Team = () => (
             {
               title: "Continuous learning",
               description:
-                "Our team stays ahead of industry trends through continuous learning and professional development.",
+                "Our engineers hold or are completing master’s degrees in Artificial Intelligence, and all of us keep learning on the job.",
             },
             {
               title: "Client success",
