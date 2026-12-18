@@ -215,6 +215,7 @@ export function getStructuredData(pathname: string) {
       "System design & deployment",
       "Digital marketing & social media",
       "IT consulting & tech support",
+      "Business planning & registration",
     ].map((name, index) => ({
       "@type": "Service",
       "@id": `${SITE_URL}/#service-${index + 1}`,
