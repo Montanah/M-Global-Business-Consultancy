@@ -61,7 +61,7 @@ for (const pathname of paths) {
     assert.equal(schema["@context"], "https://schema.org");
     const types = schema["@graph"].map(item => item["@type"]);
     assert.ok(types.includes("Organization") && types.includes("WebSite"));
-    if (pathname === "/") assert.equal(types.filter(type => type === "Service").length, 6);
+    if (pathname === "/") assert.equal(types.filter(type => type === "Service").length, 7);
     else assert.ok(types.includes("BreadcrumbList"));
     for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) {
       await access(join(outputDir, match[1]));
