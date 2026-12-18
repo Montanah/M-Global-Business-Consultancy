@@ -1564,6 +1564,123 @@
 .team-values {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.about-team-link {
+  margin-top: 44px;
+}
+.team-meta {
+  color: var(--quiet);
+  font-size: 12px;
+  margin-top: 6px;
+}
+.team-info > p + p:not(.eyebrow):not(.team-meta) {
+  margin-top: 14px;
+}
+.team-detail-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+.team-detail-list strong,
+.team-detail-list a {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.team-detail-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  transition: color 0.2s;
+}
+.team-detail-list a:hover {
+  color: var(--brand-accent);
+}
+.team-detail-list span {
+  color: var(--quiet);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.team-expertise {
+  margin-top: 14px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.team-expertise h4 {
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+.team-expertise ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.team-expertise li {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--brand-accent-rgb) / 0.22);
+  background: rgb(var(--brand-accent-rgb) / 0.05);
+}
+.team-associate {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.team-associate-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.team-associate-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.team-associate-tags li {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--brand-accent-rgb) / 0.22);
+  background: rgb(var(--brand-accent-rgb) / 0.05);
+}
+.team-associate h3 {
+  font-size: 27px;
+  letter-spacing: -0.9px;
+  margin-block: 10px 12px;
+}
+.team-associate p:not(.eyebrow) {
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 760px;
+}
+@media (max-width: 767px) {
+  .team-credentials {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .team-associate {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px;
+  }
+  .team-associate-photo {
+    width: 96px;
+    height: 96px;
+  }
+}
 .project-page {
   padding-top: 52px;
   padding-bottom: 80px;

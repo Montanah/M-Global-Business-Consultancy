@@ -27,7 +27,7 @@ export const seoPages: Record<string, PageSeo> = {
   },
   "/team": {
     title: "Meet Our Strategy, Design & Technology Team | M’Global",
-    description: "Meet the people behind M’Global’s business consultancy, software development, design and digital marketing work. Based in Kenya, building beyond borders.",
+    description: "Meet M’Global’s Nairobi team: founder Mititi Isaac, backend engineer Mumbua Mutuku and full-stack engineer Hemstone Alumasa, based in Nairobi, Kenya.",
     label: "Our team",
     type: "CollectionPage",
   },
@@ -127,6 +127,12 @@ export function getStructuredData(pathname: string) {
       name: SITE_NAME,
       legalName: COMPANY.registeredName,
       foundingDate: "2023-01-13",
+      founder: {
+        "@type": "Person",
+        name: "Isaac Ombongi Mititi",
+        alternateName: "Mititi Isaac",
+        jobTitle: "Founder and Technology Delivery Lead",
+      },
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/Logo.png`,
       email: "hello@mglobalbusinessconsultancy.com",

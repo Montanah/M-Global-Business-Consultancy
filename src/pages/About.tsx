@@ -117,7 +117,7 @@ const About = () => (
         <Reveal className="section-heading">
           <div>
             <p className="eyebrow">
-              <span className="section-index">04 /</span> WHY M’GLOBAL
+              <span className="section-index">04 /</span> HOW WE WORK
             </p>
             <h2>
               A partner in your
@@ -125,23 +125,42 @@ const About = () => (
               <span className="muted">next big step.</span>
             </h2>
           </div>
+          <p className="section-intro">
+            Registered in January 2023 and based in Nairobi, we design, build
+            and run digital products for organisations in Africa and beyond.
+          </p>
         </Reveal>
         <div className="values-grid team-values">
           {[
             {
-              title: "Proven track record",
+              title: "One accountable contact",
               description:
-                "Successfully delivered 10+ projects across various industries with measurable results.",
+                "A named account manager, weekly check-ins and clear written approvals. The people who plan your project build and support it.",
             },
             {
-              title: "Expert team",
+              title: "Staging before live",
               description:
-                "Our team consists of experienced professionals with deep industry knowledge and expertise.",
+                "Every change is tested before release, and backups are taken first.",
             },
             {
-              title: "Innovative solutions",
+              title: "Built for African connectivity",
               description:
-                "We combine technology and creative thinking to solve complex business challenges.",
+                "Light pages, compressed media and offline-first thinking for users on constrained connections.",
+            },
+            {
+              title: "Ownership stays with you",
+              description:
+                "Accounts in your name, documented code and training, so you are never locked in.",
+            },
+            {
+              title: "Plain reporting",
+              description:
+                "Regular reports that show what was done, what was fixed and how your product performed.",
+            },
+            {
+              title: "Accessible and compliant",
+              description:
+                "WCAG 2.1 AA as a working target on every build, and personal data handled under Kenya’s Data Protection Act, 2019.",
             },
           ].map((value) => (
             <article className="value-card" key={value.title}>
@@ -150,6 +169,9 @@ const About = () => (
             </article>
           ))}
         </div>
+        <Link to="/team" className="text-link about-team-link">
+          Meet the people behind the work <ArrowUpRight size={17} />
+        </Link>
       </div>
     </section>
     <div className="site-container inner-cta">
