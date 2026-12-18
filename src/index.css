@@ -1567,6 +1567,33 @@
 .about-team-link {
   margin-top: 44px;
 }
+.team-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.team-profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.team-profiles a:hover,
+.team-profiles a:focus-visible {
+  color: var(--brand-accent);
+  border-color: rgb(var(--brand-accent-rgb) / 0.45);
+  background: rgb(var(--brand-accent-rgb) / 0.05);
+}
 .team-meta {
   color: var(--quiet);
   font-size: 12px;

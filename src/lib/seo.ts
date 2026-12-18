@@ -132,6 +132,10 @@ export function getStructuredData(pathname: string) {
         name: "Isaac Ombongi Mititi",
         alternateName: "Mititi Isaac",
         jobTitle: "Founder and Technology Delivery Lead",
+        sameAs: [
+          "https://www.linkedin.com/in/io-mititi/",
+          "https://github.com/Montanah",
+        ],
       },
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/Logo.png`,

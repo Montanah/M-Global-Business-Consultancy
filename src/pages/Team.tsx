@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Reveal from "@/components/Reveal";
 
 // Source: Team CVs and Company Profile (November 2026), the founder's CV and
@@ -18,7 +19,10 @@ type Member = {
   education: Credential[];
   expertise: string[];
   languages: string;
+  profiles?: { network: "LinkedIn" | "GitHub"; url: string }[];
 };
+
+const profileIcons = { LinkedIn: FaLinkedin, GitHub: FaGithub };
 
 const team: Member[] = [
   {
@@ -26,6 +30,10 @@ const team: Member[] = [
     role: "Founder & Technology Delivery Lead",
     image: "/Official Photo.jpg",
     email: "mititi.isaac@mglobalbusinessconsultancy.com",
+    profiles: [
+      { network: "LinkedIn", url: "https://www.linkedin.com/in/io-mititi/" },
+      { network: "GitHub", url: "https://github.com/Montanah" },
+    ],
     headline:
       "Software engineer, systems lead and designer of immersive web experiences",
     description: [
@@ -55,7 +63,10 @@ const team: Member[] = [
       },
     ],
     education: [
-      { title: "Certificate in Software Engineering", detail: "ALX, 2022–2023" },
+      {
+        title: "Certificate in Software Engineering",
+        detail: "ALX, 2022–2023",
+      },
       {
         title: "Bachelor’s degree, Meteorology",
         detail: "South Eastern Kenya University, 2012–2014",
@@ -202,6 +213,29 @@ const Team = () => (
                   {member.email && (
                     <a href={`mailto:${member.email}`}>{member.email}</a>
                   )}
+                  {member.profiles && (
+                    <ul className="team-profiles">
+                      {member.profiles.map(({ network, url }) => {
+                        const Icon = profileIcons[network];
+                        return (
+                          <li key={network}>
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <Icon size={15} aria-hidden="true" />
+                              {network}
+                              <span className="sr-only">
+                                {" "}
+                                profile of {member.name} (opens in a new tab)
+                              </span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                   <p className="team-meta">
                     Nairobi, Kenya · {member.languages}
                   </p>
@@ -252,9 +286,9 @@ const Team = () => (
                   Flutter, along with front ends, landing pages and themes on
                   M’Global projects. He also works in Laravel (PHP), the MERN
                   stack, SQL and Python. A full-stack engineer at Xtranet
-                  Communications since 2024, with a Computer Science degree
-                  from Machakos University and a Master’s in Artificial
-                  Intelligence from JKUAT.
+                  Communications since 2024, with a Computer Science degree from
+                  Machakos University and a Master’s in Artificial Intelligence
+                  from JKUAT.
                 </p>
                 <ul className="team-associate-tags">
                   {[
